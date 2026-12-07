@@ -1,0 +1,127 @@
+
+.chart-container {
+    width: 100%;
+    
+    margin-top: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+.chart-top-panel {
+    display: flex;
+    
+    margin: 0;
+    
+}
+
+.timeframe-button {
+    padding: 8px 16px;
+    cursor: pointer;
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    border-radius: 4px;
+    font-weight: normal;
+}
+
+.tf-btn-active {
+    background-color: #eff0f4;
+    color: #000000;
+    font-weight: bold;
+    border: none;
+    padding: 8px 16px;
+}
+
+.symbol-select {
+    padding: 8px 12px;
+    min-width: 140px;
+
+    border: 1px solid #d1d4dc;
+    border-radius: 30px;
+
+    background: #f5f2f2;
+    color: #131722;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.symbol-select:hover {
+    border-color: #2962ff;
+}
+
+.symbol-select:focus {
+    border-color: #2962ff;
+    box-shadow: 0 0 0 3px rgba(41, 98, 255, 0.15);
+}
+
+.symbol-select option {
+    background: #ffffff;
+    color: #131722;
+}
+
+.chart-container {
+    position: relative;
+    justify-content: center;
+    align-items: center;
+}
+
+.chart-container .drawing-tools {
+  height: 10px;
+  width: 40px;
+  background: #000;
+}
+
+.chart-container:hover{
+    cursor: crosshair;
+}
+
+.fullscreen-btn {
+    border: none;
+    background: #ffffff;
+    display: flex;
+    justify-content: end;
+}
+
+/* When in fullscreen, make all parent containers fill the screen */
+.chart-container:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-container:fullscreen .chart-area {
+  flex: 1;
+  height: 100%;
+}
+
+.chart-container:fullscreen .chart-wrapper {
+  height: 100%;
+}
+
+/* Fallback for Safari */
+.chart-container:-webkit-full-screen {
+  width: 100vw;
+  height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-container:-webkit-full-screen .chart-area {
+  flex: 1;
+  height: 100%;
+}
+
+.chart-container:-webkit-full-screen .chart-wrapper {
+  height: 100%;
+}

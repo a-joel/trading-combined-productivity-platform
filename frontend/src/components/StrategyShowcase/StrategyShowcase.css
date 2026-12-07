@@ -1,0 +1,227 @@
+/* =========================================
+   Strategy Showcase Section (Prefix: .ss-)
+   ========================================= */
+
+.ss-section {
+  padding: 100px 0;
+  background-color: var(--bg-primary);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), 
+              transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.ss-section.ss-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ss-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* --- Text Content --- */
+.ss-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ss-title {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -1px;
+  color: var(--text-primary);
+}
+
+.ss-gradient-text {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--text-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.ss-description {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 500px;
+}
+
+/* --- Features List --- */
+.ss-features {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.ss-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.ss-feature-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-tertiary);
+  border-radius: 12px;
+  border: 1px solid var(--border-primary);
+}
+
+.ss-feature-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ss-feature-text h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.ss-feature-text p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* --- CTA Button --- */
+.ss-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 12px;
+  width: fit-content;
+}
+
+.ss-cta-btn:hover {
+  background-color: var(--btn-primary-hover-bg);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.ss-cta-arrow {
+  transition: transform 0.3s ease;
+}
+
+.ss-cta-btn:hover .ss-cta-arrow {
+  transform: translateX(4px);
+}
+
+/* --- Images Section --- */
+.ss-images-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  position: relative;
+}
+
+.ss-image-container {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  aspect-ratio: 3/4;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.ss-image-container:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+}
+
+.ss-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* The Fade Effect (Uses theme background to blend seamlessly) */
+.ss-image-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--bg-primary) 100%
+  );
+  pointer-events: none;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 968px) {
+  .ss-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .ss-images-wrapper {
+    order: -1;
+  }
+
+  .ss-content {
+    text-align: center;
+    align-items: center;
+  }
+
+  .ss-description {
+    max-width: 100%;
+  }
+
+  .ss-features {
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ss-section {
+    padding: 60px 0;
+  }
+
+  .ss-images-wrapper {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ss-image-container {
+    aspect-ratio: 16/9;
+  }
+
+  .ss-feature {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}

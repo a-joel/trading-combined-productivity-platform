@@ -1,0 +1,82 @@
+/* =========================================
+   Welcome Navbar (Prefix: .wn-)
+   ========================================= */
+.wn-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 8px 0;
+  margin: 5px;
+  
+  /* Glass effect using global variables */
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border-bottom);
+  transition: all 0.3s ease;
+}
+
+.wn-containerr {
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: start;
+}
+
+.wn-logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.wn-logo-dot {
+  color: var(--accent-primary);
+}
+
+.wn-auth-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.wn-link {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.wn-link-signin {
+  color: var(--text-secondary);
+}
+
+.wn-link-signin:hover {
+  color: var(--text-primary);
+}
+
+.wn-link-register {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.wn-link-register:hover {
+  background-color: var(--btn-primary-hover-bg);
+  color: var(--btn-primary-text);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .wn-link-signin {
+    display: none; /* Hide sign in text on very small screens */
+  }
+}

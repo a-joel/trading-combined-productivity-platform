@@ -1,0 +1,119 @@
+/* =========================================
+   Trading News Styles - Theme Responsive
+   ========================================= */
+
+.trading-news-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.news-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.news-card:hover {
+  /* var(--border-hover) elegantly switches between black (light mode) and white (dark mode) */
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-4px);
+}
+
+.news-image {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: var(--bg-tertiary); /* Placeholder color while image loads */
+}
+
+.news-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  filter: grayscale(20%); /* Keeps images feeling premium and uniform in both themes */
+}
+
+.news-card:hover .news-image img {
+  transform: scale(1.05);
+  filter: grayscale(0%);
+}
+
+.news-category {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 16px;
+  background: var(--btn-primary-bg); /* Inverts automatically in dark mode */
+  color: var(--btn-primary-text);
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.news-content {
+  padding: 24px;
+}
+
+.news-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+}
+
+.news-summary {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.news-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-primary);
+  transition: border-color 0.3s ease;
+}
+
+.news-source {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.news-time {
+  font-size: 0.875rem;
+  color: var(--text-tertiary);
+}
+
+.loading-news {
+  text-align: center;
+  padding: 60px;
+  color: var(--text-tertiary);
+  font-size: 1.125rem;
+}
+
+@media (max-width: 768px) {
+  .news-grid { 
+    grid-template-columns: 1fr; 
+  }
+}

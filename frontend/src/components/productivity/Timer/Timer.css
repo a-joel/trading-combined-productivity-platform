@@ -1,0 +1,236 @@
+/* =========================================
+   Trader Timer - Theme Responsive
+   ========================================= */
+
+.trader-timer-container {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  padding: 32px;
+  width: 100%;
+  max-width: 420px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-md);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Header */
+.timer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.timer-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.timezone-badge {
+  font-size: 11px;
+  font-weight: 500;
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-primary);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Main Clock */
+.clock-display {
+  font-size: 64px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums; 
+}
+
+/* Timestamps */
+.timestamp-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 24px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.timestamp-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.ts-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+
+.ts-value {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.timestamp-divider {
+  width: 1px;
+  height: 30px;
+  background-color: var(--border-primary);
+}
+
+/* --- Description Section --- */
+.description-section {
+  margin-bottom: 24px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.desc-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.desc-input {
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid var(--border-primary);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-primary);
+  background-color: var(--bg-elevated);
+  resize: none;
+  transition: all 0.2s ease;
+}
+
+.desc-input:focus {
+  outline: none;
+  border-color: var(--text-primary); /* Keeps the strict monochrome feel */
+  box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.1); /* Subtle focus ring */
+}
+
+/* Dark mode adjustment for focus ring opacity */
+html.dark .desc-input:focus {
+  box-shadow: 0 0 0 3px rgba(249, 250, 251, 0.15);
+}
+
+.desc-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* Controls */
+.timer-controls {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  flex: 1;
+  padding: 14px 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-start, .btn-stop {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+.btn-start:hover:not(:disabled), .btn-stop:hover:not(:disabled) {
+  background-color: var(--btn-primary-hover-bg);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-reset {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-primary);
+}
+
+.btn-reset:hover:not(:disabled) {
+  background-color: var(--bg-tertiary);
+  border-color: var(--border-hover);
+}
+
+/* Simple fade-in for the description box */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   Project Selector
+   ========================================= */
+.project-selector-wrapper {
+  margin-bottom: 24px;
+}
+
+.project-select {
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid var(--border-primary);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background-color: var(--bg-elevated);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  appearance: none; /* Removes default OS dropdown arrow */
+  
+  /* Pro-tip: Using 'currentColor' for the SVG fill ensures the arrow 
+     automatically matches the text color (black in light mode, white in dark mode) */
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px top 50%;
+  background-size: 12px auto;
+}
+
+.project-select:focus {
+  outline: none;
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.1);
+}
+
+html.dark .project-select:focus {
+  box-shadow: 0 0 0 3px rgba(249, 250, 251, 0.15);
+}
+
+.project-select:disabled {
+  background-color: var(--bg-tertiary);
+  color: var(--text-tertiary);
+  border-color: var(--border-primary);
+  cursor: not-allowed;
+}

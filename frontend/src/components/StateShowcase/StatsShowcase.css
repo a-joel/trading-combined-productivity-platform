@@ -1,0 +1,371 @@
+/* =========================================
+   Trading Stats Showcase (Prefix: .ts-)
+   ========================================= */
+
+.ts-section {
+  padding: 100px 0;
+  background-color: var(--bg-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+}
+
+.ts-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* --- Text Content --- */
+.ts-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent-success);
+  margin-bottom: 16px;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: rgba(16, 185, 129, 0.05);
+}
+
+.ts-headline {
+  font-size: clamp(36px, 4.5vw, 52px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 24px 0;
+  letter-spacing: -1.5px;
+  color: var(--text-primary);
+}
+
+.ts-gradient-text {
+  background: linear-gradient(135deg, var(--accent-success) 0%, var(--accent-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.ts-description {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0 0 32px 0;
+  max-width: 480px;
+}
+
+.ts-cta-group {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.ts-primary-btn {
+  padding: 14px 28px;
+  background: var(--accent-success);
+  color: var(--text-primary); /* Dark text on green looks best */
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ts-primary-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
+}
+
+.ts-secondary-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.ts-secondary-btn:hover {
+  color: var(--text-primary);
+}
+
+/* --- Bento Grid Layout --- */
+.ts-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: minmax(140px, auto);
+  gap: 16px;
+}
+
+/* Base Card Styles */
+.ts-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-primary);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.ts-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-4px);
+}
+
+.ts-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.ts-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ts-card-badge.live {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent-success);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  animation: pulse 2s infinite;
+}
+
+.ts-card-subtext {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: auto;
+}
+
+.ts-card-subtext.positive { color: var(--accent-success); }
+
+/* CARD 1: Equity */
+.ts-equity-card {
+  grid-column: span 2;
+  grid-row: span 2;
+  justify-content: space-between;
+}
+
+.ts-equity-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.ts-currency {
+  font-size: 24px;
+  color: var(--text-tertiary);
+  font-weight: 600;
+}
+
+.ts-amount {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -1px;
+  font-family: 'SF Mono', 'Monaco', monospace;
+}
+
+.ts-change {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.ts-change.positive {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--accent-success);
+}
+
+.ts-chart-container {
+  width: 100%;
+  height: 120px;
+  margin-top: auto;
+}
+
+.ts-svg-chart {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ts-chart-line {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  transition: stroke-dashoffset 2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.ts-chart-line.drawn {
+  stroke-dashoffset: 0;
+}
+
+/* CARD 2: Win Rate */
+.ts-winrate-card {
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+.ts-winrate-value {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-bottom: 16px;
+}
+
+.ts-big-number {
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.ts-percent {
+  font-size: 20px;
+  color: var(--text-tertiary);
+  font-weight: 600;
+}
+
+.ts-winrate-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-tertiary);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.ts-winrate-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-success), var(--accent-primary));
+  border-radius: 3px;
+  transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* CARD 3: Profit Factor */
+.ts-profit-card {
+  grid-column: span 1;
+  grid-row: span 1;
+  justify-content: space-between;
+}
+
+.ts-profit-value {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-family: 'SF Mono', 'Monaco', monospace;
+}
+
+/* CARD 4: Streak */
+.ts-streak-card {
+  grid-column: span 2;
+  grid-row: span 1;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.ts-streak-icon {
+  font-size: 28px;
+  background: rgba(249, 115, 22, 0.1);
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.ts-streak-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.ts-streak-count {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ts-streak-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.ts-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  transition: all 0.3s ease;
+}
+
+.ts-dot.win {
+  background: var(--accent-success);
+  transform: scale(0);
+}
+
+.ts-dot.win.pop {
+  transform: scale(1);
+}
+
+.ts-dot.pending {
+  border: 2px dashed var(--border-primary);
+  background: transparent;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .ts-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .ts-description { margin: 0 auto 32px auto; }
+  .ts-cta-group { justify-content: center; }
+  
+  .ts-bento-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .ts-equity-card, .ts-streak-card {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .ts-bento-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .ts-equity-card, .ts-streak-card {
+    grid-column: span 1;
+  }
+  
+  .ts-amount { font-size: 36px; }
+}

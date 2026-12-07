@@ -1,0 +1,143 @@
+.main-container-time-tracker {
+  margin-top: 90px;
+}
+/* TraderTimer.css - Clean White & Black Theme */
+
+.trader-timer-container {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb; /* Subtle light gray border to define the card */
+  border-radius: 12px;
+  padding: 32px;
+  width: 100%;
+  max-width: 420px;
+  /* Uses standard system fonts, no custom monospace */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #000000; /* Default text is black */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+/* Header */
+.timer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.timer-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #000000;
+  text-transform: uppercase;
+}
+
+.timezone-badge {
+  font-size: 11px;
+  font-weight: 500;
+  background-color: #f3f4f6; /* Very light gray background */
+  color: #000000;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+}
+
+/* Main Clock */
+.clock-display {
+  font-size: 64px;
+  font-weight: 700; /* Bolder weight looks better on standard sans-serif */
+  text-align: center;
+  letter-spacing: -0.02em; /* Tightens the numbers so they look cohesive */
+  margin-bottom: 24px;
+  color: #000000;
+  /* Prevents layout shift when numbers change without using monospace */
+  font-variant-numeric: tabular-nums; 
+}
+
+/* Timestamps */
+.timestamp-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #f9fafb; /* Very subtle off-white background */
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 32px;
+}
+
+.timestamp-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.ts-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #6b7280; /* Medium gray for secondary labels */
+  text-transform: uppercase;
+}
+
+.ts-value {
+  font-size: 18px;
+  font-weight: 500;
+  color: #000000;
+}
+
+.timestamp-divider {
+  width: 1px;
+  height: 30px;
+  background-color: #d1d5db;
+}
+
+/* Controls */
+.timer-controls {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  flex: 1;
+  padding: 14px 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Primary Black Buttons (Start / Stop) */
+.btn-start, 
+.btn-stop {
+  background-color: #000000;
+  color: #ffffff; /* White text on black button for high contrast */
+}
+
+.btn-start:hover:not(:disabled), 
+.btn-stop:hover:not(:disabled) {
+  background-color: #333333; /* Slightly lighter black on hover */
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Secondary Button (Reset) - White with black border */
+.btn-reset {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1.5px solid #000000;
+}
+
+.btn-reset:hover:not(:disabled) {
+  background-color: #f3f4f6;
+}

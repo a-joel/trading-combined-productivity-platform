@@ -1,0 +1,142 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 93vh;
+  background-color: var(--bg-primary);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-primary);
+  box-shadow: var(--shadow-lg);
+  border-radius: 16px;
+  transition: transform 0.3s ease;
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: bottom;
+}
+
+.login-form:hover {
+  transform: scale(1.02);
+}
+
+.login-form:active {
+  transform: scale(0.98);
+}
+
+.login-heading {
+  text-align: center;
+  font-size: 20px;
+  color: var(--text-primary);
+  margin: 0 0 10px 0;
+}
+
+/* =========================================
+   Animated Bottom Border Input
+   ========================================= */
+.input-group {
+  position: relative;
+  margin-bottom: 24px; 
+  width: 100%;
+}
+
+.login-input {
+  width: 100%;
+  padding: 24px 0 8px 0; 
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background: transparent;
+  font-family: inherit;
+  border: none;
+  border-bottom: 1px solid var(--border-primary); 
+  outline: none;
+  background-image: linear-gradient(var(--text-primary), var(--text-primary));
+  background-size: 0% 2px;
+  background-position: bottom left;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  box-sizing: border-box;
+}
+
+.login-input:focus {
+  background-size: 100% 2px;
+}
+
+.input-group label {
+  position: absolute;
+  left: 0;
+  top: 50%; 
+  transform: translateY(-50%);
+  color: var(--text-tertiary);
+  font-size: 0.95rem;
+  pointer-events: none; 
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1); 
+  
+  /* Matches the form background to hide the border */
+  background-color: var(--bg-elevated); 
+  padding: 0 4px;
+}
+
+.login-input:focus + label,
+.login-input:not(:placeholder-shown) + label {
+  top: 6px; 
+  transform: translateY(0) scale(0.8); 
+  color: var(--text-primary); 
+  font-weight: 500;
+}
+
+.login-input:focus + label {
+  color: var(--text-primary); 
+}
+
+.login-button {
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--btn-primary-text);
+  background-color: var(--btn-primary-bg);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.login-button:hover {
+  background-color: var(--btn-primary-hover-bg);
+  transform: scale(1.02);
+}
+
+.login-button:active {
+  transform: scale(0.98);
+}
+
+.forgot-password {
+  background: none;
+  border: none;
+  color: var(--accent-primary);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  font-size: inherit;
+  font-family: inherit;
+  text-decoration: none;
+  display: inline-block; 
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.forgot-password:hover {
+  transform: translateX(5px); 
+  opacity: 0.8;
+}
+
+/* Re-use animations from Auth if needed, or define here */
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(30px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}

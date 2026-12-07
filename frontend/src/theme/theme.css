@@ -1,0 +1,136 @@
+/* =========================================
+   GLOBAL THEME VARIABLES
+   ========================================= */
+
+/* 1. Light Mode (Default) */
+:root {
+  /* Backgrounds */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-tertiary: #f3f4f6;
+  --bg-elevated: #ffffff; /* For cards, modals */
+
+  /* Text */
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-tertiary: #6b7280;
+  --text-inverse: #ffffff;
+
+  /* Borders */
+  --border-primary: #e5e7eb;
+  --border-secondary: #f3f4f6;
+  --border-hover: #111827; /* Used for strong hover states */
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+
+  /* Brand / Accents */
+  --accent-primary: #2962FF;
+  --accent-secondary: #2ababc;
+  --accent-highlight: #fef08a; /* Soft yellow highlighter */
+  --accent-success: #10b981; /* Green checkmarks */
+
+  /* Buttons */
+  --btn-primary-bg: #111827;
+  --btn-primary-text: #ffffff;
+  --btn-primary-hover-bg: #1f2937;
+  
+  --btn-secondary-bg: #ffffff;
+  --btn-secondary-text: #111827;
+  --btn-secondary-hover-bg: #f9fafb;
+  --btn-secondary-border: #e5e7eb;
+  --btn-secondary-hover-border: #111827;
+
+  /* Glassmorphism (Navbar) */
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-border-top: rgba(255, 255, 255, 0.8);
+  --glass-border-left: rgba(255, 255, 255, 0.6);
+  --glass-border-bottom: rgba(255, 255, 255, 0.2);
+  --glass-border-right: rgba(255, 255, 255, 0.2);
+  --glass-shadow-1: rgba(0, 0, 0, 0.08);
+  --glass-shadow-2: rgba(0, 0, 0, 0.04);
+  --glass-inset-light: rgba(255, 255, 255, 0.6);
+  --glass-inset-dark: rgba(255, 255, 255, 0.1);
+  --glass-hover-bg: rgba(255, 255, 255, 0.35);
+  --glass-active-bg: rgba(255, 255, 255, 0.65);
+  --glass-active-border: rgba(255, 255, 255, 0.9);
+  --glass-active-border-bottom: rgba(255, 255, 255, 0.4);
+  --glass-active-shadow: rgba(0, 0, 0, 0.1);
+  --glass-active-inset-dark: rgba(0, 0, 0, 0.03);
+  --glass-shine: rgba(255, 255, 255, 0.5);
+}
+
+/* 2. Dark Mode (Triggered by .dark class on <html>) */
+html.dark {
+  /* Backgrounds */
+  --bg-primary: #09090b; /* Deep zinc/black */
+  --bg-secondary: #18181b;
+  --bg-tertiary: #27272a;
+  --bg-elevated: #18181b;
+
+  /* Text */
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --text-tertiary: #9ca3af;
+  --text-inverse: #111827;
+
+  /* Borders */
+  --border-primary: #27272a;
+  --border-secondary: #1f1f22;
+  --border-hover: #f9fafb;
+
+  /* Shadows (Darker/more opaque for dark mode depth) */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+
+  /* Brand / Accents (Slightly brighter for dark mode visibility) */
+  --accent-primary: #60a5fa;
+  --accent-secondary: #22d3ee;
+  --accent-highlight: #fde047;
+  --accent-success: #34d399;
+
+  /* Buttons (Inverted for dark mode) */
+  --btn-primary-bg: #f9fafb;
+  --btn-primary-text: #111827;
+  --btn-primary-hover-bg: #e5e7eb;
+  
+  --btn-secondary-bg: transparent;
+  --btn-secondary-text: #f9fafb;
+  --btn-secondary-hover-bg: #27272a;
+  --btn-secondary-border: #3f3f46;
+  --btn-secondary-hover-border: #f9fafb;
+
+  /* Glassmorphism (Lower opacity for dark mode) */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-top: rgba(255, 255, 255, 0.2);
+  --glass-border-left: rgba(255, 255, 255, 0.15);
+  --glass-border-bottom: rgba(255, 255, 255, 0.05);
+  --glass-border-right: rgba(255, 255, 255, 0.05);
+  --glass-shadow-1: rgba(0, 0, 0, 0.4);
+  --glass-shadow-2: rgba(0, 0, 0, 0.2);
+  --glass-inset-light: rgba(255, 255, 255, 0.1);
+  --glass-inset-dark: rgba(0, 0, 0, 0.3);
+  --glass-hover-bg: rgba(255, 255, 255, 0.1);
+  --glass-active-bg: rgba(255, 255, 255, 0.15);
+  --glass-active-border: rgba(255, 255, 255, 0.3);
+  --glass-active-border-bottom: rgba(255, 255, 255, 0.05);
+  --glass-active-shadow: rgba(0, 0, 0, 0.5);
+  --glass-active-inset-dark: rgba(0, 0, 0, 0.3);
+  --glass-shine: rgba(255, 255, 255, 0.15);
+}
+
+/* 3. Base Elements */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease; 
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}

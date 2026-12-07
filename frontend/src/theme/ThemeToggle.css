@@ -1,0 +1,70 @@
+/* =========================================
+   Theme Toggle Button - Premium Animation
+   ========================================= */
+
+.theme-toggle {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* Keeps icons contained as they slide out */
+  
+  /* Smooth background transition when switching themes */
+  transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.3s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--bg-secondary);
+  border-color: var(--border-hover);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
+}
+
+/* Base Icon Styles */
+.theme-icon {
+  position: absolute;
+  color: var(--text-primary);
+  /* The magic easing: cubic-bezier gives a slight, premium bounce at the end of the slide */
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+}
+
+/* =========================================
+   LIGHT MODE STATE (Sun is visible)
+   ========================================= */
+
+/* Sun is centered and fully visible */
+.theme-toggle.light .sun-icon {
+  opacity: 1;
+  transform: translateX(0) scale(1) rotate(0deg);
+}
+
+/* Moon is hidden to the LEFT, scaled down, and rotated */
+.theme-toggle.light .moon-icon {
+  opacity: 0;
+  transform: translateX(-30px) scale(0.5) rotate(-90deg);
+}
+
+/* =========================================
+   DARK MODE STATE (Moon is visible)
+   ========================================= */
+
+/* Moon is centered and fully visible */
+.theme-toggle.dark .moon-icon {
+  opacity: 1;
+  transform: translateX(0) scale(1) rotate(0deg);
+}
+
+/* Sun is hidden to the RIGHT, scaled down, and rotated */
+.theme-toggle.dark .sun-icon {
+  opacity: 0;
+  transform: translateX(30px) scale(0.5) rotate(90deg);
+}

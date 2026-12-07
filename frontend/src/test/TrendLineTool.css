@@ -1,0 +1,91 @@
+/* =========================================
+   Trend Line Tool
+   ========================================= */
+
+.trendline-tool {
+  position: relative;
+  width: 100%;
+}
+
+/* ─── Toolbar ─── */
+.trendline-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.trendline-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: all 0.2s ease;
+}
+
+.trendline-btn:hover {
+  background-color: #f5f5f5;
+  border-color: #999;
+}
+
+.trendline-btn.active {
+  background-color: #111;
+  color: #ffffff;
+  border-color: #111;
+}
+
+.trendline-btn.active:hover {
+  background-color: #333;
+}
+
+.trendline-btn.danger {
+  color: #d32f2f;
+  border-color: #ffcdd2;
+}
+
+.trendline-btn.danger:hover {
+  background-color: #ffebee;
+  border-color: #d32f2f;
+}
+
+.trendline-hint {
+  font-size: 11px;
+  color: #999;
+  margin-left: 8px;
+  font-style: italic;
+}
+
+/* ─── SVG Overlay ─── */
+.trendline-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Don't block chart interactions by default */
+  z-index: 10;
+}
+
+.trendline-svg.drawing-mode {
+  pointer-events: auto; /* Capture mouse events when drawing */
+  cursor: crosshair;
+}
+
+/* ─── Line hover animation ─── */
+.trendline-svg line {
+  transition: opacity 0.15s ease;
+}
+
+.trendline-svg circle {
+  transition: r 0.15s ease;
+}

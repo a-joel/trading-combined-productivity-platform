@@ -1,0 +1,241 @@
+/* =========================================
+   Productivity Glass Navbar (Prefix: .pg-)
+   Liquid Glass Aesthetic - Dark/Light Responsive
+   ========================================= */
+
+.pg-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 12px 0;
+  
+  /* Liquid Glass Effect using global variables */
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  
+  /* Glass Edges */
+  border-bottom: 1px solid var(--glass-border-bottom);
+  box-shadow: 
+    0 4px 30px var(--glass-shadow-1),
+    inset 0 1px 0 var(--glass-inset-light),
+    inset 0 -1px 0 var(--glass-inset-dark);
+  
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+  /* Flex layout to separate container and notification bell */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pg-container {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+}
+
+/* Brand */
+.pg-brand {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  transition: opacity 0.2s ease;
+}
+
+.pg-brand:hover {
+  opacity: 0.7;
+}
+
+.pg-brand-dot {
+  color: var(--accent-primary);
+}
+
+/* Hamburger Menu */
+.pg-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 1001;
+}
+
+.pg-bar {
+  width: 24px;
+  height: 2px;
+  background-color: var(--text-primary);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.pg-hamburger--active .pg-bar:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.pg-hamburger--active .pg-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.pg-hamburger--active .pg-bar:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* Menu */
+.pg-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pg-item {
+  margin: 0;
+}
+
+.pg-link {
+  display: block;
+  padding: 10px 20px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: 10px;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Liquid Shine Animation on Hover */
+.pg-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    var(--glass-shine),
+    transparent
+  );
+  transition: left 0.6s ease;
+  z-index: 0;
+}
+
+.pg-link:hover::before {
+  left: 100%;
+}
+
+.pg-link:hover {
+  background: var(--glass-hover-bg);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--glass-shadow-2);
+}
+
+/* Active State - Raised Glass Pill (Automatically applied by React Router NavLink) */
+.pg-link.active {
+  background: var(--glass-active-bg);
+  color: var(--text-primary);
+  font-weight: 600;
+  
+  /* Glass pill effect */
+  border: 1px solid var(--glass-active-border);
+  border-bottom-color: var(--glass-active-border-bottom);
+  
+  box-shadow: 
+    0 6px 20px var(--glass-active-shadow),
+    inset 0 1px 0 var(--glass-inset-light),
+    inset 0 -2px 5px var(--glass-active-inset-dark);
+    
+  transform: scale(1.02);
+}
+
+/* Notification Bell Wrapper Spacing */
+.pg-navbar > div:last-child {
+  margin-right: 24px; /* Aligns with the container padding */
+  display: flex;
+  align-items: center;
+}
+
+/* =========================================
+   Mobile Responsive
+   ========================================= */
+@media (max-width: 768px) {
+  .pg-hamburger {
+    display: flex;
+  }
+
+  .pg-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    
+    /* Solid elevated background for mobile menu readability */
+    background: var(--bg-elevated);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    
+    box-shadow: -10px 0 40px var(--shadow-xl);
+    
+    transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    padding: 0;
+    z-index: 1000;
+  }
+
+  .pg-menu--active {
+    right: 0;
+  }
+
+  .pg-item {
+    width: 100%;
+    text-align: center;
+  }
+
+  .pg-link {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 16px;
+  }
+
+  /* Adjust notification bell margin on mobile */
+  .pg-navbar > div:last-child {
+    margin-right: 16px;
+  }
+}
+
+/* Overlay for mobile menu */
+@media (max-width: 768px) {
+  .pg-menu--active::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4); /* Dark overlay works universally */
+    z-index: -1;
+    opacity: 0;
+    animation: fadeIn 0.3s ease forwards;
+  }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}

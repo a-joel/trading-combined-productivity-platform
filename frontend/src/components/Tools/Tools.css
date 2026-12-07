@@ -1,0 +1,81 @@
+/* =========================================
+   Tools Layout
+   ========================================= */
+.tools-main-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  background-color: var(--bg-secondary);
+  min-height: 93vh;
+  transition: background-color 0.3s ease;
+}
+
+.tools-container {
+  width: 100%;
+  max-width: 800px;
+  background-color: var(--bg-elevated);
+  border-radius: 12px; /* Slightly increased for modern feel */
+  box-shadow: var(--shadow-md);
+  overflow: hidden; /* Ensures child borders don't spill out */
+  border: 1px solid var(--border-primary);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* =========================================
+   Toolbar / Navigation Bar
+   ========================================= */
+.tools-bar {
+  display: flex;
+  border-bottom: 1px solid var(--border-primary);
+  background-color: var(--bg-elevated);
+  transition: border-color 0.3s ease;
+}
+
+.tool-btn {
+  padding: 14px 24px;
+  background: none;
+  border: none;
+  /* Transparent border prevents layout shift when active border is added */
+  border-bottom: 2px solid transparent; 
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.tool-btn:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-tertiary);
+}
+
+/* Active State: Adds the bottom border */
+.tool-btn.active {
+  color: var(--text-primary);
+  font-weight: 600;
+  border-bottom: 2px solid var(--accent-primary);
+}
+
+/* =========================================
+   Content Area
+   ========================================= */
+.tools-content {
+  padding: 24px;
+  min-height: 400px;
+}
+
+/* Placeholder styling */
+.placeholder-tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  color: var(--text-tertiary);
+  font-size: 18px;
+  border: 2px dashed var(--border-primary);
+  border-radius: 8px;
+  background-color: var(--bg-secondary);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}

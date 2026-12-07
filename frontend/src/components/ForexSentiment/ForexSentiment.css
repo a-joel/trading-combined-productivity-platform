@@ -1,0 +1,236 @@
+/* ============================================
+   FOREX SENTIMENT - Green/Red Market Theme
+   ============================================ */
+
+.forex-sentiment-container {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.forex-category {
+  margin-bottom: 40px;
+}
+
+.category-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--text-primary);
+  padding-bottom: 8px;
+  display: inline-block;
+}
+
+.currency-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* --- Base Card --- */
+.currency-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  padding: 24px;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Colored top accent bar based on sentiment */
+.currency-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  transition: height 0.25s ease;
+}
+
+/* Market colors kept as hex for universal financial consistency */
+.currency-card.sentiment-bullish::before { background: #16a34a; }
+.currency-card.sentiment-bearish::before { background: #dc2626; }
+.currency-card.sentiment-neutral::before { background: var(--text-tertiary); }
+
+/* Hover Effects */
+.currency-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.currency-card.sentiment-bullish:hover {
+  border-color: #16a34a;
+  box-shadow: 0 12px 30px rgba(22, 163, 74, 0.15);
+}
+
+.currency-card.sentiment-bullish:hover::before { height: 4px; }
+
+.currency-card.sentiment-bearish:hover {
+  border-color: #dc2626;
+  box-shadow: 0 12px 30px rgba(220, 38, 38, 0.15);
+}
+
+.currency-card.sentiment-bearish:hover::before { height: 4px; }
+
+.currency-card.sentiment-neutral:hover {
+  border-color: var(--text-tertiary);
+}
+
+/* --- Card Header --- */
+.currency-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.currency-pair {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+/* --- Sentiment Badges --- */
+.sentiment-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.sentiment-badge.bullish {
+  background: rgba(22, 163, 74, 0.1);
+  color: #16a34a;
+  border: 1px solid rgba(22, 163, 74, 0.25);
+}
+
+.sentiment-badge.bearish {
+  background: rgba(220, 38, 38, 0.1);
+  color: #dc2626;
+  border: 1px solid rgba(220, 38, 38, 0.25);
+}
+
+.sentiment-badge.neutral {
+  background: var(--bg-tertiary);
+  color: var(--text-tertiary);
+  border: 1px solid var(--border-primary);
+}
+
+/* --- Rate Display --- */
+.currency-rate {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  font-family: 'Courier New', monospace;
+  letter-spacing: -1px;
+}
+
+/* --- Change Indicator --- */
+.currency-change {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.currency-change.positive { color: #16a34a; }
+.currency-change.negative { color: #dc2626; }
+
+.change-icon {
+  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+
+.currency-change.positive .change-icon {
+  background: rgba(22, 163, 74, 0.12);
+  color: #16a34a;
+}
+
+.currency-change.negative .change-icon {
+  background: rgba(220, 38, 38, 0.12);
+  color: #dc2626;
+}
+
+/* --- Sentiment Strength Bar --- */
+.currency-card .sentiment-bar {
+  margin-top: 16px;
+  height: 4px;
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.currency-card.sentiment-bullish .sentiment-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+.currency-card.sentiment-bearish .sentiment-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+/* --- Live Pulse Dot --- */
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  margin-bottom: 20px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background: #16a34a;
+  border-radius: 50%;
+  animation: livePulse 2s infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.4);
+  }
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 0 6px rgba(22, 163, 74, 0);
+  }
+}
+
+/* --- Loading State --- */
+.loading-forex {
+  text-align: center;
+  padding: 60px;
+  color: var(--text-tertiary);
+  font-size: 1.125rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .currency-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .currency-rate {
+    font-size: 1.75rem;
+  }
+}

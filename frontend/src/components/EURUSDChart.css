@@ -1,0 +1,94 @@
+/* =========================================
+   1. MAIN WRAPPER (Fixes the overall size)
+   ========================================= */
+.chart-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 90vh; 
+  width: 100%;
+  background-color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #333;
+  margin-top: 10px;
+}
+
+/* =========================================
+   2. MINIMAL SYMBOL SELECT (UPDATED)
+   ========================================= */
+.symbol-select {
+  padding: 6px 10px;
+  border: none; /* Removed border */
+  border-radius: 0; /* Removed border radius */
+  font-size: 14px;
+  font-weight: 600;
+  background-color: transparent; /* Removed background color */
+  color: inherit; /* Inherits the #333 color from the parent wrapper */
+  cursor: pointer;
+  outline: none; /* Removes the default blue focus ring */
+  
+  /* Optional: Removes the default OS dropdown arrow for an ultra-minimal look. 
+     Remove the line below if you want to keep the native dropdown arrow. */
+  appearance: none; 
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.symbol-select:focus {
+  outline: none;
+  border: none;
+}
+
+/* Options still need a background to be readable when the dropdown is open */
+.symbol-select option {
+  background-color: #ffffff;
+  color: #333;
+  border: none;
+  padding: 8px;
+}
+
+/* =========================================
+   3. TIMEFRAME BUTTONS
+   ========================================= */
+.timeframe-button {
+  padding: 6px 12px;
+  border: 1px solid #ddd;
+  background-color: #fff;
+  color: #555;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.timeframe-button:hover {
+  background-color: #f0f0f0;
+}
+
+.tf-btn-active {
+  padding: 6px 12px;
+  border: 1px solid #2962FF;
+  background-color: #2962FF;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.9); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+  100% { transform: scale(0.9); opacity: 1; }
+}
+
+/* =========================================
+   4. THE CHART CONTAINER
+   ========================================= */
+.chart-container {
+  flex: 1; 
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+}
+

@@ -1,0 +1,426 @@
+/* =========================================
+   Trading Journal - Theme Responsive
+   ========================================= */
+
+.tj-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  color: var(--text-primary);
+}
+
+.tj-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.tj-title {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.tj-btn-primary, .tj-btn-secondary {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.tj-btn-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+.tj-btn-primary:hover {
+  background: var(--btn-primary-hover-bg);
+  transform: translateY(-1px);
+}
+
+.tj-btn-secondary {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+}
+
+.tj-btn-secondary:hover {
+  border-color: var(--border-hover);
+}
+
+/* =========================================
+   Strategy Checklist
+   ========================================= */
+.tj-checklist-section {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 32px;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tj-checklist-section h3 {
+  margin: 0 0 16px 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.tj-checklist-add {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  align-items: flex-end;
+}
+
+.tj-checklist-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tj-checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tj-delete-btn {
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.tj-delete-btn:hover {
+  color: #ef4444; /* Red for delete */
+}
+
+/* =========================================
+   Calendar Navigation & Grid
+   ========================================= */
+.tj-calendar-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 0 8px;
+}
+
+.tj-calendar-nav button {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-primary);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+
+.tj-calendar-nav button:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-secondary);
+}
+
+.tj-month-year {
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.tj-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  background-color: var(--border-primary); /* Creates the grid lines */
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-primary);
+}
+
+.tj-weekday {
+  background: var(--bg-secondary);
+  padding: 12px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+
+.tj-day {
+  background: var(--bg-elevated);
+  min-height: 100px;
+  padding: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.tj-day:hover {
+  background: var(--bg-secondary);
+}
+
+.tj-day.empty {
+  background: var(--bg-primary);
+  cursor: default;
+}
+
+.tj-day.today {
+  background: var(--bg-tertiary);
+}
+
+.tj-day-number {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tj-day-summary {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tj-pnl {
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'SF Mono', monospace;
+}
+
+.tj-pnl.positive { color: var(--accent-success); }
+.tj-pnl.negative { color: #ef4444; }
+
+.tj-count {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+/* =========================================
+   Modal
+   ========================================= */
+.tj-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.tj-modal {
+  background: var(--bg-elevated);
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  border-radius: 16px;
+  border: 1px solid var(--border-primary);
+  box-shadow: var(--shadow-xl);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.tj-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.tj-modal-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.tj-close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.tj-modal-body {
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.tj-empty {
+  text-align: center;
+  color: var(--text-tertiary);
+  padding: 40px 0;
+  font-style: italic;
+}
+
+/* =========================================
+   Form & THE MAGIC ANIMATED INPUTS
+   ========================================= */
+.tj-form-section {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-primary);
+}
+
+.tj-form-section h4 {
+  margin: 0 0 20px 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.tj-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tj-form-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.tj-images-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* 
+   THE MAGIC: Animated Bottom Border Input 
+   Uses transform: scaleX for buttery smooth 60fps animation
+*/
+.animated-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* The base bottom border (low opacity) */
+.animated-input-wrapper::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-primary);
+}
+
+/* The animated expanding line */
+.animated-input-wrapper::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-primary); /* Turns white in dark mode, black in light mode */
+  transform: scaleX(0);
+  transform-origin: left; /* Expands from left to right */
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 1;
+}
+
+/* Trigger animation when any child (input/select) is focused */
+.animated-input-wrapper:focus-within::after {
+  transform: scaleX(1);
+}
+
+.animated-input-wrapper input,
+.animated-input-wrapper select {
+  width: 100%;
+  padding: 12px 0;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+  appearance: none; /* Removes default select arrow */
+}
+
+.animated-input-wrapper select {
+  cursor: pointer;
+  /* Custom dropdown arrow using currentColor to match theme */
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0 top 50%;
+  background-size: 12px auto;
+  padding-right: 20px;
+}
+
+.animated-input-wrapper input::placeholder {
+  color: var(--text-tertiary);
+  transition: color 0.2s ease;
+}
+
+.animated-input-wrapper:focus-within input::placeholder {
+  color: var(--text-secondary);
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tj-form-row, .tj-images-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .tj-calendar-grid {
+    font-size: 12px;
+  }
+  
+  .tj-day {
+    min-height: 70px;
+    padding: 8px;
+  }
+  
+  .tj-day-summary {
+    display: none; /* Hide summary on mobile to save space, show on click */
+  }
+}

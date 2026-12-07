@@ -1,0 +1,57 @@
+.dtd-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+.dtd-modal {
+  background: var(--bg-elevated); width: 100%; max-width: 600px; max-height: 90vh;
+  border-radius: 16px; border: 1px solid var(--border-primary); box-shadow: var(--shadow-xl);
+  display: flex; flex-direction: column; overflow: hidden; animation: scaleIn 0.3s ease;
+}
+.dtd-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 20px 24px; border-bottom: 1px solid var(--border-primary);
+}
+.dtd-header h3 { margin: 0 0 4px 0; font-size: 20px; color: var(--text-primary); }
+.dtd-pnl { font-size: 14px; font-weight: 600; }
+.dtd-pnl.positive { color: var(--accent-success); }
+.dtd-pnl.negative { color: #ef4444; }
+.dtd-actions { display: flex; gap: 8px; }
+.dtd-btn-primary, .dtd-btn-icon, .dtd-btn-text {
+  display: flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px;
+  font-size: 14px; font-weight: 600; cursor: pointer; border: none; font-family: inherit; transition: all 0.2s ease;
+}
+.dtd-btn-primary { background: var(--btn-primary-bg); color: var(--btn-primary-text); }
+.dtd-btn-primary:hover { background: var(--btn-primary-hover-bg); }
+.dtd-btn-icon { background: transparent; color: var(--text-tertiary); padding: 8px; }
+.dtd-btn-icon:hover { background: var(--bg-tertiary); color: var(--text-primary); }
+.dtd-btn-text { background: transparent; color: var(--accent-primary); padding: 0; margin-bottom: 16px; }
+
+.dtd-body { padding: 24px; overflow-y: auto; }
+.dtd-loading, .dtd-empty { text-align: center; padding: 40px; color: var(--text-tertiary); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+.dtd-trades-list { display: flex; flex-direction: column; gap: 16px; }
+.dtd-trade-card {
+  background: var(--bg-secondary); border: 1px solid var(--border-primary); border-radius: 12px; padding: 16px;
+}
+.dtd-trade-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.dtd-pair { font-size: 18px; font-weight: 700; color: var(--text-primary); }
+.dtd-direction { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; }
+.dtd-direction.long { background: rgba(16, 185, 129, 0.1); color: var(--accent-success); }
+.dtd-direction.short { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+.dtd-result { font-size: 12px; font-weight: 700; text-transform: uppercase; padding: 4px 8px; border-radius: 6px; }
+.dtd-result.win { background: rgba(16, 185, 129, 0.1); color: var(--accent-success); }
+.dtd-result.loss { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+.dtd-result.breakeven { background: var(--bg-tertiary); color: var(--text-secondary); }
+
+.dtd-trade-details { display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--text-secondary); }
+.dtd-detail-row { display: flex; justify-content: space-between; }
+.dtd-pnl-text strong { color: var(--text-primary); }
+
+.dtd-doc-preview { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-primary); }
+.dtd-doc-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--accent-primary); text-decoration: none; margin-bottom: 8px; }
+.dtd-doc-link:hover { text-decoration: underline; }
+.dtd-iframe { width: 100%; height: 200px; border: 1px solid var(--border-primary); border-radius: 8px; background: var(--bg-primary); }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }

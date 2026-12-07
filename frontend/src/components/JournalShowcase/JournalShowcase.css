@@ -1,0 +1,377 @@
+/* =========================================
+   Journal Showcase Section (Prefix: .js-)
+   ========================================= */
+
+.js-section {
+  padding: 100px 0;
+  background-color: var(--bg-secondary);
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.js-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* --- Text Content --- */
+.js-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #f43f5e; /* Kept specific rose/red for danger/loss accent */
+  margin-bottom: 16px;
+  background: rgba(244, 63, 94, 0.1);
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.js-headline {
+  font-size: clamp(36px, 4.5vw, 52px);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-primary);
+  margin: 0 0 24px 0;
+  letter-spacing: -1.5px;
+}
+
+.js-highlight {
+  position: relative;
+  display: inline-block;
+  color: var(--text-primary);
+  z-index: 1;
+}
+
+.js-highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: -4px;
+  right: -4px;
+  height: 12px;
+  background-color: var(--accent-highlight);
+  z-index: -1;
+  transform: skewX(-12deg);
+  opacity: 0.8;
+}
+
+.js-description {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0 0 32px 0;
+  max-width: 480px;
+}
+
+.js-features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.js-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.js-check-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background-color: var(--text-primary);
+  color: var(--bg-primary); /* Inverts perfectly in both themes */
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* --- Visual Showcase Wrapper --- */
+.js-visual-wrapper {
+  position: relative;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.js-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(var(--border-primary) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.5;
+  z-index: 0;
+}
+
+/* --- Base Card Styles --- */
+.js-card {
+  position: absolute;
+  border-radius: 16px;
+  box-shadow: var(--shadow-xl);
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.js-visual-wrapper:hover .js-data-card {
+  transform: translate(-10px, -10px);
+}
+
+.js-visual-wrapper:hover .js-reflection-card {
+  transform: translate(10px, 10px);
+}
+
+/* --- CARD 1: Raw Data (Uses Tertiary for contrast) --- */
+.js-data-card {
+  background: var(--bg-tertiary); 
+  color: var(--text-primary);
+  width: 320px;
+  padding: 24px;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-60%, -50%);
+  border: 1px solid var(--border-primary);
+}
+
+.js-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.js-card-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-tertiary);
+}
+
+.js-card-status {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.js-card-status.loss {
+  background: rgba(244, 63, 94, 0.15);
+  color: #f43f5e;
+}
+
+.js-data-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.js-data-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  letter-spacing: 0.5px;
+}
+
+.js-data-value {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.js-data-value.long { color: var(--accent-success); }
+.js-data-value.negative { color: #f43f5e; }
+
+.mono {
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace;
+}
+
+/* Mini Chart Placeholder */
+.js-chart-placeholder {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 60px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-primary);
+}
+
+.js-candle {
+  width: 12px;
+  background: var(--accent-success);
+  border-radius: 2px;
+}
+
+.js-candle.down { background: #f43f5e; }
+.js-candle.big { height: 100%; }
+.js-candle:not(.big) { height: 40%; }
+
+/* --- CARD 2: Reflection (Uses Elevated for contrast) --- */
+.js-reflection-card {
+  background: var(--bg-elevated);
+  width: 340px;
+  padding: 24px;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  transform: translate(-20%, -30%);
+  border: 1px solid var(--border-primary);
+}
+
+.js-reflection-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.js-avatar {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+  color: var(--text-inverse);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.js-reflection-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.js-reflection-time {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+/* Mistake Alert */
+.js-mistake-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(244, 63, 94, 0.05);
+  border: 1px solid rgba(244, 63, 94, 0.2);
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.js-alert-icon {
+  font-size: 18px;
+}
+
+.js-mistake-alert strong {
+  display: block;
+  font-size: 11px;
+  color: #f43f5e;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.js-mistake-alert span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f43f5e;
+}
+
+/* Journal Entry */
+.js-journal-entry {
+  margin-bottom: 20px;
+}
+
+.js-journal-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.js-journal-entry p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.js-text-highlight {
+  background-color: var(--accent-highlight);
+  padding: 0 4px;
+  border-radius: 2px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Emotion Tags */
+.js-emotion-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.js-emotion-tag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border-radius: 20px;
+  border: 1px solid var(--border-primary);
+}
+
+/* --- Responsive --- */
+@media (max-width: 968px) {
+  .js-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .js-description {
+    margin: 0 auto 32px auto;
+  }
+
+  .js-features-list {
+    align-items: center;
+  }
+
+  .js-visual-wrapper {
+    height: 600px;
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .js-data-card {
+    width: 280px;
+    transform: translate(-50%, -60%);
+  }
+  
+  .js-reflection-card {
+    width: 300px;
+    transform: translate(-30%, -20%);
+  }
+}

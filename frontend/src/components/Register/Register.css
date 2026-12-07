@@ -1,0 +1,249 @@
+/* =========================================
+   1. Base & Layout
+   ========================================= */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh; 
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding: 1.5rem;
+}
+
+/* =========================================
+   2. Card (Solid Elevated for Form Readability)
+   ========================================= */
+.auth-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-primary);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-xl);
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* =========================================
+   3. Typography & Header
+   ========================================= */
+.auth-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.auth-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem 0;
+  letter-spacing: -0.03em;
+}
+
+.auth-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin: 0;
+  font-weight: 400;
+}
+
+/* =========================================
+   4. Form & Animated Inputs
+   ========================================= */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-groupp {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+/* The Magic Animated Input */
+.input-group {
+  position: relative;
+  margin-bottom: 4px; 
+  width: 100%;
+}
+
+.login-input {
+  width: 100%;
+  padding: 24px 0 8px 0; 
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background: transparent;
+  font-family: inherit;
+  border: none;
+  border-bottom: 1px solid var(--border-primary); 
+  outline: none;
+  background-image: linear-gradient(var(--text-primary), var(--text-primary));
+  background-size: 0% 2px;
+  background-position: bottom left;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  box-sizing: border-box;
+}
+
+.login-input:focus {
+  background-size: 100% 2px;
+}
+
+.input-group label {
+  position: absolute;
+  left: 0;
+  top: 50%; 
+  transform: translateY(-50%);
+  color: var(--text-tertiary);
+  font-size: 0.95rem;
+  pointer-events: none; 
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1); 
+  
+  /* CRITICAL: Matches the card background to hide the border behind text */
+  background-color: var(--bg-elevated); 
+  padding: 0 4px;
+}
+
+.login-input:focus + label,
+.login-input:not(:placeholder-shown) + label {
+  top: 1px; 
+  transform: translateY(0) scale(0.8); 
+  color: var(--text-primary); 
+  font-weight: 500;
+}
+
+.login-input:focus + label {
+  color: var(--text-primary); 
+}
+
+/* =========================================
+   5. Error Messages
+   ========================================= */
+.error-msg {
+  font-size: 0.8rem;
+  color: #ef4444; /* Keep standard red for errors */
+  margin: 0;
+  font-weight: 500;
+  padding-left: 2px;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.auth-error {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  animation: shake 0.4s ease-in-out;
+}
+
+/* =========================================
+   6. Submit Button
+   ========================================= */
+.auth-btn {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  padding: 0.9rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin-top: 0.5rem;
+  font-family: inherit;
+  letter-spacing: 0.01em;
+}
+
+.auth-btn:hover:not(:disabled) {
+  background: var(--btn-primary-hover-bg);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.auth-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* =========================================
+   7. Footer & Links
+   ========================================= */
+.auth-footer {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.auth-link {
+  background: none;
+  border: none;
+  color: var(--accent-primary);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  font-size: inherit;
+  font-family: inherit;
+  text-decoration: none;
+  display: inline-block; 
+  transition: transform 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.auth-link:hover {
+  transform: translateX(5px); 
+  opacity: 0.8;
+}
+
+/* =========================================
+   8. Animations
+   ========================================= */
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(30px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* =========================================
+   9. Responsive Design
+   ========================================= */
+@media (max-width: 480px) {
+  .auth-container {
+    padding: 1rem;
+    align-items: flex-start; 
+    padding-top: 3rem;
+  }
+  
+  .auth-card {
+    padding: 2rem 1.5rem;
+    border-radius: 16px;
+  }
+  
+  .auth-title {
+    font-size: 1.5rem;
+  }
+  
+  .auth-form {
+    gap: 1.25rem;
+  }
+}
